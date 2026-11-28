@@ -12,6 +12,16 @@ REFERENCE-based production.
 
 ## Detection Signals
 
+### Silent app-ad hooks
+
+"Make me a TikTok ad like this" plus an app/product routes to
+`pipeline_defs/silent-ugc.yaml`. Read its executive producer and research director:
+analyze the source hook frame by frame, replace its identity with a generated or
+licensed actor, and use the user's own demo. Preserve format and movement only.
+Support clone/account and reference_video/image_only; default to reference_video
+but verify actor identity visually. This specialized route owns proposal, sample,
+scene_plan, assets and publish gates; do not run a second generic proposal flow.
+
 Trigger this skill when:
 - User pastes a YouTube/Shorts/Instagram/TikTok URL
 - User says "something like this," "inspired by," "in this style," "similar to"

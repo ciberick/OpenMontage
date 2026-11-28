@@ -249,6 +249,7 @@ If the folder has tracks, the proposal and asset stages should present them as o
 | `talking-head` | Footage-led speaker videos | beta |
 | `screen-demo` | Screen recordings and walkthroughs | production |
 | `clip-factory` | Many clips from one long source | beta |
+| `silent-ugc` | Silent selfie app-ad hooks with owned actors and reusable text variants | beta |
 | `podcast-repurpose` | Podcast highlights and derivatives | beta |
 | `cinematic` | Trailer, teaser, and mood-led edits | production |
 | `documentary-montage` | Retrieval-first montage of real footage from free stock and open archives | beta |

@@ -1,0 +1,120 @@
+name: silent-ugc
+version: "1.0"
+description: Silent selfie app ads, with a generated or licensed actor and independent text variants.
+category: custom
+stability: beta
+default_checkpoint_policy: guided
+orchestration:
+  mode: executive-producer
+  skill: pipelines/silent-ugc/executive-producer
+  budget_default_usd: 4.00
+  max_revisions_per_stage: 2
+  max_send_backs: 2
+  max_wall_time_minutes: 60
+reference_input:
+  supported: true
+  analysis_depth: deep
+  analysis_tools: [video_downloader, scene_detect, video_trimmer, frame_sampler]
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: false
+required_skills:
+  - pipelines/silent-ugc/executive-producer
+  - pipelines/silent-ugc/research-director
+  - pipelines/silent-ugc/proposal-director
+  - pipelines/silent-ugc/scene-director
+  - pipelines/silent-ugc/asset-director
+  - pipelines/silent-ugc/edit-director
+  - pipelines/silent-ugc/compose-director
+  - pipelines/silent-ugc/publish-director
+  - meta/reviewer
+  - meta/checkpoint-protocol
+metadata:
+  modes: [clone, account]
+  motion_modes: [reference_video, image_only]
+  default_motion_mode: reference_video
+  hook_seconds: [2, 4]
+  aspect_ratio: '9:16'
+  validation_resolution: 480p
+  source: https://github.com/jasonlee-breadcrumb/silent-ugc
+stages:
+  - name: research
+    skill: pipelines/silent-ugc/research-director
+    produces: [research_brief, source_media_review]
+    required_tools: [scene_detect, video_trimmer, frame_sampler]
+    optional_tools: [web_search, video_downloader]
+    tools_available: [web_search, video_downloader, scene_detect, video_trimmer, frame_sampler]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus: [App facts have sources, Hook boundary inspected visually, Source rights and actor provenance recorded]
+    success_criteria: [Schema-valid research_brief and source_media_review, Source hook is 2–4 seconds and source demo is excluded]
+  - name: proposal
+    skill: pipelines/silent-ugc/proposal-director
+    required_artifacts_in: [research_brief, source_media_review]
+    produces: [proposal_packet, decision_log]
+    tools_available: [image_selector, video_selector]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus: [Generated or licensed actor approved, Claims reviewed for fictional testimonials, TikTok AI disclosure planned, Per-item cost within budget]
+    success_criteria: [Schema-valid proposal_packet and decision_log, Variant matrix and motion_mode approved before paid calls]
+  - name: scene_plan
+    skill: pipelines/silent-ugc/scene-director
+    required_artifacts_in: [proposal_packet, research_brief]
+    produces: [scene_plan]
+    required_tools: [frame_sampler]
+    tools_available: [frame_sampler]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus: [Frame-by-frame Performance Profile, Independent deliverable per scene, Identity resolved in still image]
+    success_criteria: [Schema-valid scene_plan, Performance Profile in scene_plan.metadata.performance_profile, Each hook lasts 2–4 seconds]
+  - name: assets
+    skill: pipelines/silent-ugc/asset-director
+    required_artifacts_in: [proposal_packet, scene_plan]
+    produces: [asset_manifest]
+    required_tools: [image_selector, video_selector, frame_sampler]
+    fallback_tools: [google_imagen, grok_image, kling_official_image, atlas_image, wavespeed_video, atlas_video, seedance_video, seedance_ark]
+    tools_available: [image_selector, video_selector, frame_sampler]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus: [Final face is the actor and not the source creator, No residual source text, One sample approved before batch, Estimate before every paid call]
+    success_criteria: [Schema-valid asset_manifest, Scene-linked clean still and motion clip, Resume markers after each asset]
+    sub_stages:
+      - name: sample
+        description: One complete scene before any account batch
+        condition: account_mode_before_batch
+        human_approval_default: true
+        tools_available: [image_selector, video_selector, frame_sampler]
+        review_focus: [Actor identity preserved, No source text, Performance matches profile]
+  - name: edit
+    skill: pipelines/silent-ugc/edit-director
+    required_artifacts_in: [proposal_packet, scene_plan, asset_manifest]
+    produces: [edit_decisions]
+    required_tools: [video_trimmer]
+    optional_tools: [video_compose]
+    tools_available: [video_trimmer, video_compose]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus: [Text rotations reuse existing video, White outlined lowercase text is legible, Hook is silent]
+    success_criteria: [Schema-valid edit_decisions, Each variant maps to one clip and owned demo]
+  - name: compose
+    skill: pipelines/silent-ugc/compose-director
+    required_artifacts_in: [proposal_packet, scene_plan, asset_manifest, edit_decisions]
+    produces: [render_report, final_review]
+    required_tools: [video_stitch, frame_sampler]
+    optional_tools: [video_compose]
+    tools_available: [video_compose, video_stitch, frame_sampler]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus: [Hard cut from hook to owned demo, Every output is vertical 9:16, Text and face checked on final frames]
+    success_criteria: [Schema-valid render_report and final_review, Separate MP4 per variant, Resume markers after each export]
+  - name: publish
+    skill: pipelines/silent-ugc/publish-director
+    required_artifacts_in: [proposal_packet, render_report, final_review, decision_log]
+    produces: [publish_log, decision_log]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus: [Actor rights verified, No source face or source demo delivered, FTC claim review resolved, TikTok AI label reminder included]
+    success_criteria: [Schema-valid publish_log and decision_log, Delivery package includes provenance and disclosure checklist]
