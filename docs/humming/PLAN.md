@@ -33,6 +33,7 @@
 - [x] Fork en `ciberick/OpenMontage`, remotos `origin`/`upstream`, rama `feat/wavespeed-silent-ugc`.
 - [x] Flujo de ramas: `feat/wavespeed-silent-ugc` es la rama de integración. Cada fase se desarrolla en su propia rama (`feat/silent-ugc-pipeline`, ...) y el revisor la integra con `merge --no-ff`.
 - [x] Fase 1 revisada y aprobada (2026-11-28).
+- [x] Fase 2 revisada, validada con ITTSA e integrada (2026-11-28). Informe: `docs/humming/SILENT_UGC_VALIDATION.md`.
 - [ ] Primer push de la rama: `git push -u origin feat/wavespeed-silent-ugc`.
 - [ ] Sincronizar con upstream cada semana: `git fetch upstream && git merge upstream/main`. Mantener los cambios en archivos **nuevos** para minimizar conflictos.
 - [ ] Clave `WAVESPEED_API_KEY` solo en `.env`, que está gitignored.
