@@ -15,6 +15,7 @@ weights in OpenMontage.
 | Route | Tool call | Notes |
 |-------|-----------|-------|
 | fal.ai | `seedance_video`, `model_version: "2.5"` | T2V, I2V, and reference-to-video |
+| WaveSpeed AI | `wavespeed_video` (Seedance 2.5 by default) | T2V, I2V, and reference-to-video; also 1080p/4k; cite assets as `@Image 1`, `@Video 1`; I2V aspect follows the input image |
 | Volcengine Ark | `seedance_ark`, `model: "2.5"` | First-party model ID `doubao-seedance-2-5-260628`; custom token price required for cost estimates |
 | Runway | `runway_video`, `model: "seedance2_5"` | T2V, I2V, V2V; 480p/720p |
 | ComfyUI Partner Node | `comfyui_video`, `model_family: "seedance_2.5"` | Hosted and paid despite running in a ComfyUI graph |
@@ -22,10 +23,9 @@ weights in OpenMontage.
 Do not invent a Replicate, HeyGen, or Higgsfield identifier when their current
 public API schema does not list Seedance 2.5.
 
-> **Resolution note.** The supported routes above expose 480p and 720p. The model
-> generates 1080p natively on the vendor's own web platform, which is not an
-> OpenMontage route. If a vendor blog cites 1080p or 4K, check which surface it means
-> before promising it in a pipeline.
+> **Resolution note.** WaveSpeed lists 480p, 720p, 1080p, and 4k; the other routes
+> above expose 480p and 720p. If a vendor blog cites 1080p or 4K, check which
+> surface it means before promising it in a pipeline.
 
 ## Reference limits
 

@@ -117,6 +117,7 @@ AZURE_SPEECH_REGION=         # Speech resource region, e.g. eastus
 FAL_KEY=                     # FLUX, Recraft, Kling, Veo, MiniMax video
 MINIMAX_API_KEY=             # MiniMax first-party image + MiniMax H3 video generation
 ATLASCLOUD_API_KEY=          # Atlas Cloud image/video gateway
+WAVESPEED_API_KEY=           # WaveSpeed AI video gateway (Seedance)
 
 # KLING OFFICIAL DIRECT API
 KLING_API_KEY=               # Official Kling video, image, TTS, avatar, lip sync
@@ -570,6 +571,41 @@ suffixes or parameter names as interchangeable.
 Inspect `get_info()["model_catalog"]` for exact IDs, operations, media shapes,
 durations, and resolutions. Prices are estimates sourced from each model's
 machine-readable Atlas page and should be reconfirmed before a paid batch.
+
+---
+
+### WaveSpeed AI — Video Gateway
+
+**Tool:** `wavespeed_video`
+**Env var:** `WAVESPEED_API_KEY`
+**Catalog:** `tools/wavespeed_models.py` (adding a model is a new entry, not new code)
+
+| Route | Operation | Resolutions | List price (USD per output second) |
+|---|---|---|---|
+| `bytedance/seedance-2.5/text-to-video` | text to video | 480p / 720p / 1080p / 4k | 0.18 / 0.36 / 0.90 / 1.80 |
+| `bytedance/seedance-2.5/image-to-video` | first (and last) frame | 480p / 720p / 1080p / 4k | 0.18 / 0.36 / 0.90 / 1.80 |
+| `bytedance/seedance-2.5/reference-to-video` | image, video, audio references | 480p / 720p / 1080p / 4k | 0.18 / 0.36 / 0.90 / 1.80 |
+| `bytedance/seedance-2.5/text-to-video-turbo` | text to video | 720p / 1080p | 0.20 / 0.22 |
+| `bytedance/seedance-2.5/image-to-video-turbo` | first (and last) frame | 720p / 1080p | 0.20 / 0.22 |
+| `bytedance/seedance-v1.5-pro/image-to-video` | first (and last) frame | 480p / 720p / 1080p | 0.024 / 0.052 / 0.104 (half without audio) |
+
+- Select with `model` (path or family id), `operation` and `model_variant`
+  (`standard` or `turbo`). The default family is Seedance 2.5, 720p, 5 s.
+- **Reference videos change the price.** The rate drops to 0.11 / 0.22 / 0.55 /
+  1.10 per second, but you pay for the input seconds plus the output seconds.
+  Input counts at least 2 s per clip and at least two thirds of the output
+  duration, rounded up to a whole second, capped at 30 s. Pass
+  `reference_video_durations` when referencing remote URLs, otherwise the
+  estimate assumes the 30 s cap.
+- Image-to-video on 2.5 has no aspect ratio setting: the output follows the input
+  image. Crop the first frame to the shape you want.
+- Seedance 1.5 Pro carries a retirement notice on its WaveSpeed page: requests
+  may be served by another model without notice.
+- Atlas Cloud lists Seedance 2.5 at a lower per-second rate; compare before a
+  large batch.
+
+Prices were read from the WaveSpeed API docs on 2026-11-28 (each catalog entry
+records its source URL). Reconfirm them before a paid batch.
 
 ---
 
@@ -1566,6 +1602,7 @@ These tools require only FFmpeg or Python packages — no GPU, no API key.
 | **fish.audio** | `FISH_AUDIO_API_KEY` | `fish_audio_tts` | Free tier (s2.1-pro-free) + paid |
 | **fal.ai** | `FAL_KEY` | `flux_image`, `recraft_image`, `kling_video`, `veo_video`, `seedance_video`, `gemini_omni_fal`, `minimax_fal_video` | Pay-as-you-go |
 | **Atlas Cloud** | `ATLASCLOUD_API_KEY` | `atlas_image`, `atlas_video` | Pay-as-you-go |
+| **WaveSpeed AI** | `WAVESPEED_API_KEY` | `wavespeed_video` | Prepaid, per second |
 | **Kling Official** | `KLING_API_KEY` | `kling_official_video`, `kling_official_image`, `kling_tts`, `kling_avatar`, `kling_lip_sync` | Pay-as-you-go |
 | **Volcengine Ark** | `ARK_API_KEY` | `seedance_ark` | Pay-as-you-go |
 | **MiniMax direct** | `MINIMAX_API_KEY` | `minimax_image`, `minimax_video` | Pay-as-you-go |
