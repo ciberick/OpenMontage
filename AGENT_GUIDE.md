@@ -4,6 +4,8 @@ Start here. This is the complete operating guide and agent contract for OpenMont
 
 For architecture, key files, and conventions see [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).
 
+> **Fork `ciberick/OpenMontage`: the deploy branch is `deploy`, not `main`.** Develop every feature on its own branch and merge it into `deploy`. See [Fork Branch Workflow](#fork-branch-workflow-ciberickopenmontage) before any git work.
+
 ## First Interaction — Onboarding
 
 When the user's first message is vague, exploratory, or asks what you can do ("make me a video", "what can you do?", "help me create something", "I want to make content"), read the onboarding skill **before** doing anything else:
@@ -733,3 +735,22 @@ The `.agents/skills/` directory is large. When you're not coming in through a to
 - Do not present a single unavailable tool in isolation. Always show the full capability picture: "X of Y providers configured for this capability."
 - Do not skip the Provider Menu at preflight. The user must see what they have AND what they could unlock.
 - Do not change provider, model, or render path without telling the user first and getting approval when the change is material.
+
+## Fork Branch Workflow (ciberick/OpenMontage)
+
+This fork is deployed from the **`deploy`** branch. `main` only mirrors upstream (`calesthio/OpenMontage`) and is not where our work lands.
+
+| Branch | Role |
+|---|---|
+| `deploy` | The branch that gets deployed. Every finished feature ends here. |
+| `feat/<name>`, `fix/<name>` | One branch per feature or fix, created from `deploy` |
+| `main` | Mirror of `upstream/main`. Do not commit our work here |
+
+**Rules for agents and developers:**
+1. Start new work with `git switch deploy && git pull`, then `git switch -c feat/<name>`. Never develop directly on `deploy` or `main`.
+2. Make small, descriptive commits on the feature branch. Prefer new files and keep edits to upstream files minimal, so future upstream syncs stay easy.
+3. **Do not merge, push to `deploy`, or open PRs unless the owner or reviewer asks.** The reviewer runs the tests (`pytest tests/tools tests/contracts -q`, plus the relevant pipeline tests), then merges with `git merge --no-ff feat/<name>` into `deploy` and pushes.
+4. **Secrets** live only in `.env`, which is gitignored.
+5. **Upstream sync is deferred.** Do not merge `upstream/main` into `deploy` or `main` on your own. When `main` is updated from upstream later, the owner decides whether and how to merge or rebase the branches.
+
+Plans and devAI prompts for fork-specific work are in `docs/humming/`.

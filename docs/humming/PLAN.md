@@ -1,7 +1,7 @@
 # Plan Humming: WaveSpeed como proveedor + videos Silent UGC
 
 - **Fork:** https://github.com/ciberick/OpenMontage
-- **Rama:** `feat/wavespeed-silent-ugc`
+- **Rama de despliegue:** `deploy`. Cada feature va en su propia rama y termina en `deploy` (ver "Fork Branch Workflow" en `AGENT_GUIDE.md`).
 - **Remotos:** `origin` = fork, `upstream` = calesthio/OpenMontage
 - **Fecha del plan:** 2026-11-28
 
@@ -31,11 +31,11 @@
 ## Fase 0: Repo (hecho)
 
 - [x] Fork en `ciberick/OpenMontage`, remotos `origin`/`upstream`, rama `feat/wavespeed-silent-ugc`.
-- [x] Flujo de ramas: `feat/wavespeed-silent-ugc` es la rama de integración. Cada fase se desarrolla en su propia rama (`feat/silent-ugc-pipeline`, ...) y el revisor la integra con `merge --no-ff`.
+- [x] Flujo de ramas (actualizado 2026-11-28): `deploy` es la rama que se despliega. Cada feature se desarrolla en su propia rama, creada desde `deploy` (p. ej. `feat/wavespeed-silent-ugc`, `feat/silent-ugc-pipeline`). El revisor la integra en `deploy` con `merge --no-ff` y hace push.
 - [x] Fase 1 revisada y aprobada (2026-11-28).
 - [x] Fase 2 revisada, validada con ITTSA e integrada (2026-11-28). Informe: `docs/humming/SILENT_UGC_VALIDATION.md`.
-- [ ] Primer push de la rama: `git push -u origin feat/wavespeed-silent-ugc`.
-- [ ] Sincronizar con upstream cada semana: `git fetch upstream && git merge upstream/main`. Mantener los cambios en archivos **nuevos** para minimizar conflictos.
+- [x] `deploy` publicada en `origin` (2026-11-28).
+- [ ] Sincronizar con upstream: **diferido**. Cuando se actualice `main` desde upstream, el responsable decide cómo unir o mezclar las ramas. Mientras tanto, mantener los cambios en archivos **nuevos** para minimizar conflictos.
 - [ ] Clave `WAVESPEED_API_KEY` solo en `.env`, que está gitignored.
 - [ ] Nada de secretos en commits.
 
