@@ -128,8 +128,10 @@ def _video_spec(
 # ---------------------------------------------------------------------------
 # Seedance 2.5
 #
-# The doc pages show two prices per cell ($0.18 and $0.162). The second looks
-# like a 10% discount but is unlabelled, so estimates use the higher one.
+# The doc pages show two prices per cell ($0.18 and $0.162). Real charges on
+# 2026-11-28 matched the lower one (4 s i2v 480p: $0.648; 3 s reference + 4 s
+# output: $0.693). The discount is unlabelled and may end, so estimates keep the
+# higher price and read about 11% above the bill. 1.5 Pro billed at list price.
 # ---------------------------------------------------------------------------
 _SEEDANCE_25 = "bytedance/seedance-2.5"
 _S25_RATES = {"480p": 0.18, "720p": 0.36, "1080p": 0.90, "4k": 1.80}

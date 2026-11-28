@@ -605,7 +605,9 @@ machine-readable Atlas page and should be reconfirmed before a paid batch.
   large batch.
 
 Prices were read from the WaveSpeed API docs on 2026-11-28 (each catalog entry
-records its source URL). Reconfirm them before a paid batch.
+records its source URL). Reconfirm them before a paid batch. Seedance 2.5
+charges observed that day were 10% below the table (the second price on the doc
+pages), so `estimate_cost` errs on the high side.
 
 ---
 
