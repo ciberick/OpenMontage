@@ -432,7 +432,8 @@ class VideoSelector(BaseTool):
             tool_props = getattr(tool, "input_schema", {}).get("properties", {})
             # If the provider uses image_url (not reference_image_path), upload and convert
             if ("image_url" in tool_props and "image_url" not in adapted
-                    and tool.name != "kling_o3_fal_video"):
+                    and tool.name != "kling_o3_fal_video"
+                    and not getattr(tool, "uploads_local_media", False)):
                 try:
                     from tools.video._shared import upload_image_fal
 
